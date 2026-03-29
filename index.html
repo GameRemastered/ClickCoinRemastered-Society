@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Golden Serenity · Klik Santai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fef9e6 0%, #fff4e0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Dekorasi elegan: bunga dan daun */
+        body::before {
+            content: "✧ ˚₊‧⁺˖♡ ✿ ♡˖⁺‧₊˚ ✧";
+            position: fixed;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 1.8rem;
+            color: #e7cfaa;
+            opacity: 0.4;
+            pointer-events: none;
+            letter-spacing: 8px;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "🌸";
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+
+        .deco-flower {
+            position: fixed;
+            left: 15px;
+            top: 30%;
+            font-size: 2.5rem;
+            opacity: 0.2;
+            pointer-events: none;
+            transform: rotate(-10deg);
+        }
+
+        /* Container utama */
+        .serenity-card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 72px;
+            padding: 24px 22px 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 200, 0.8);
+            border: 1px solid #f3e5c0;
+            transition: all 0.2s ease;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Header elegan */
+        .header-elegant {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .header-elegant h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #b57c48;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 6px #ffefcf;
+        }
+
+        .header-elegant p {
+            font-size: 0.75rem;
+            color: #cb9e6b;
+            margin-top: 4px;
+        }
+
+        /* Panel info */
+        .info-panel {
+            background: #fff6ea;
+            border-radius: 80px;
+            padding: 14px 22px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 6px 14px #e7d8be80, inset 0 1px 0 white;
+            border: 1px solid #f7e5ca;
+        }
+
+        .gold-balance {
+            background: linear-gradient(115deg, #fbe9c3, #f7ddb0);
+            padding: 6px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.7rem;
+            color: #8b5a2b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: inset 0 1px 3px #fff3cf, 0 5px 12px rgba(128, 78, 15, 0.15);
+        }
+
+        .gold-balance span:first-child {
+            font-size: 1.8rem;
+        }
+
+        .multiplier-badge {
+            background: #eedbba;
+            padding: 5px 20px;
+            border-radius: 50px;
+            color: #a47148;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: inset 0 1px 2px #fff4e4, 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Tombol emas bulat + efek riak */
+        .golden-orb {
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle at 35% 35%, #ffeaac, #f5bc70, #e6a344);
+            border-radius: 50%;
+            margin: 12px auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 20px 35px rgba(156, 96, 24, 0.4), 0 0 0 8px #ffe1a8, 0 0 0 14px #ffd49370;
+            transition: 0.07s linear;
+            border: none;
+            font-size: 4.6rem;
+            font-weight: normal;
+            color: #7c531e;
+            text-shadow: 0 2px 8px #fff0b5;
+            position: relative;
+        }
+
+        .golden-orb:active {
+            transform: scale(0.94);
+            box-shadow: 0 12px 20px rgba(128, 70, 15, 0.5);
+        }
+
+        /* Tombol navigasi (tanpa kata "settings", ganti dengan ikon buku catatan) */
+        .nav-elegant {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 28px 0 12px;
+        }
+
+        .elegant-btn {
+            background: #f7ebd4;
+            backdrop-filter: blur(4px);
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #b1763c;
+            border: 1px solid #e9cfaa;
+            box-shadow: 0 6px 0 #d6b280;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+
+        .elegant-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #d6b280;
+        }
+
+        /* Tombol khusus untuk "tentang / info" (bukan settings) */
+        .about-btn {
+            background: #f1e5cf;
+            box-shadow: 0 6px 0 #c9a76b;
+            padding: 12px 24px;
+        }
+
+        /* modal elegan */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(70, 50, 30, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-elegant {
+            background: #fffcf5;
+            width: 90%;
+            max-width: 460px;
+            max-height: 80vh;
+            border-radius: 56px;
+            padding: 24px;
+            overflow-y: auto;
+            box-shadow: 0 35px 45px rgba(0,0,0,0.2);
+            border: 1px solid #f7e0b5;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-bottom: 2px solid #eedbba;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            color: #b87c48;
+        }
+
+        .close-modal {
+            background: #e7cfaa;
+            width: 36px;
+            height: 36px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: #8b5a2b;
+            font-size: 1.3rem;
+            transition: 0.1s;
+        }
+
+        .shop-item, .quest-item {
+            background: #fff3e4;
+            margin: 14px 0;
+            padding: 14px 18px;
+            border-radius: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-left: 8px solid #f3cd94;
+        }
+
+        .item-info h4 {
+            font-size: 1.1rem;
+            color: #b1622c;
+        }
+
+        .buy-btn, .claim-btn {
+            background: #dbb47a;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #fff6e8;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.05s linear;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .buy-btn:active, .claim-btn:active {
+            transform: scale(0.96);
+        }
+
+        .quest-progress {
+            font-size: 0.75rem;
+            background: #eedabc;
+            border-radius: 40px;
+            padding: 4px 12px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        .settings-desc {
+            background: #fef3e3;
+            padding: 18px;
+            border-radius: 40px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid #efdbbc;
+        }
+
+        .redeem-area {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0 12px;
+        }
+
+        .redeem-area input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 60px;
+            border: 1px solid #e5cba2;
+            background: #fffdf9;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .redeem-btn {
+            background: #c7a06b;
+            border: none;
+            border-radius: 60px;
+            padding: 0 24px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+        }
+
+        footer {
+            font-size: 0.65rem;
+            text-align: center;
+            margin-top: 24px;
+            color: #cbaa7a;
+            border-top: 1px dashed #eedbbc;
+            padding-top: 12px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .deco-leaf {
+            position: absolute;
+            font-size: 2rem;
+            bottom: 10px;
+            left: -10px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        @media (max-width: 550px) {
+            .golden-orb {
+                width: 200px;
+                height: 200px;
+                font-size: 3.5rem;
+            }
+            .elegant-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="deco-flower">✽ ✾ ✿ ❀</div>
+<div class="serenity-card">
+    <div class="header-elegant">
+        <h2>🌟 SOCIETY 🌟</h2>
+        <p>⋆｡°✩ sentuh tombol untuk emas ✩°｡⋆</p>
+    </div>
+    <div class="info-panel">
+        <div class="gold-balance">
+            <span>🍂</span> <span id="goldAmount">0</span>
+        </div>
+        <div class="multiplier-badge">
+            ✨  Pengganda ×<span id="multiplierValue">1.0</span>
+        </div>
+    </div>
+
+    <div class="golden-orb" id="clickGoldBtn">
+        🌟
+    </div>
+
+    <div class="nav-elegant">
+        <div class="elegant-btn" id="shopBtn">🛒  TOKO</div>
+        <div class="elegant-btn" id="questBtn">📜  QUEST</div>
+        <div class="elegant-btn about-btn" id="infoBtn">⚙️</div>
+    </div>
+    <footer>❀ sentuh lembut, kumpulkan ketenangan ❀</footer>
+</div>
+
+<!-- Modal Popup -->
+<div id="modalOverlay" class="modal-overlay">
+    <div class="modal-elegant" id="modalContent">
+        <!-- Dinamis -->
+    </div>
+</div>
+
+<script>
+    // ---------- GAME STATE (Elegan) ----------
+    let gold = 0;
+    let clickMultiplier = 1.0;
+    let upgradeLevel = 0;       // level upgrade (toko)
+
+    // Quest System (tema damai)
+    let quests = [
+        { id: 0, name: "lembut pagi", target: 30, current: 0, reward: 80, completed: false, claimed: false },
+        { id: 1, name: "secangkir mimpi", target: 100, current: 0, reward: 220, completed: false, claimed: false },
+        { id: 2, name: "daun melati", target: 300, current: 0, reward: 550, completed: false, claimed: false },
+        { id: 3, name: "sinar senja", target: 750, current: 0, reward: 1400, completed: false, claimed: false },
+        { id: 4, name: "kedamaian abadi", target: 1800, current: 0, reward: 3200, completed: false, claimed: false }
+    ];
+    
+    let totalClicks = 0;
+    
+    // Kode Redeem (tema elegan)
+    const validCodes = {
+        "SERENE10": () => { addGold(100); return "🌼 +100 koin damai"; },
+        "FLORAL": () => { addGold(300); return "🌸 +300 koin elegan"; },
+        "HARMONY": () => { 
+            clickMultiplier += 0.5; 
+            upgradeLevel = Math.max(upgradeLevel, Math.floor((clickMultiplier - 1) / 0.5));
+            saveGame();
+            return "🍃 Harmoni +0.5x | Sekarang " + clickMultiplier.toFixed(1) + "x"; 
+        },
+        "TEAHOUSE": () => { addGold(800); totalClicks += 25; updateQuestsProgress(25); return "🍵 +800 & +25 sentuhan quest"; },
+        "PEACE": () => { addGold(1500); return "🕊️ +1500 koin kedamaian"; }
+    };
+    
+    // DOM elements
+    const goldSpan = document.getElementById("goldAmount");
+    const multiplierSpan = document.getElementById("multiplierValue");
+    const clickBtn = document.getElementById("clickGoldBtn");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalContentDiv = document.getElementById("modalContent");
+    
+    let currentModalType = null;
+    
+    // Helper functions
+    function addGold(amount) {
+        gold += amount;
+        updateUI();
+        saveGame();
+    }
+    
+    function spendGold(amount) {
+        if (gold >= amount) {
+            gold -= amount;
+            updateUI();
+            saveGame();
+            return true;
+        }
+        return false;
+    }
+    
+    function updateUI() {
+        goldSpan.innerText = Math.floor(gold);
+        multiplierSpan.innerText = clickMultiplier.toFixed(1);
+    }
+    
+    function updateQuestsProgress(clickCount) {
+        totalClicks += clickCount;
+        let changed = false;
+        for (let q of quests) {
+            if (!q.completed) {
+                let oldVal = q.current;
+                q.current = Math.min(q.target, q.current + clickCount);
+                if (q.current >= q.target && !q.completed) {
+                    q.completed = true;
+                    changed = true;
+                }
+                if(oldVal !== q.current) changed = true;
+            }
+        }
+        if(changed) {
+            saveGame();
+            if(currentModalType === 'quest') renderQuestModal();
+            autoRefreshQuestsIfComplete();
+        }
+    }
+    
+    function claimQuest(questId) {
+        const quest = quests.find(q => q.id === questId);
+        if(quest && quest.completed && !quest.claimed) {
+            quest.claimed = true;
+            addGold(quest.reward);
+            saveGame();
+            if(currentModalType === 'quest') renderQuestModal();
+            autoRefreshQuestsIfComplete();
+            return true;
+        }
+        return false;
+    }
+    
+    // Auto refresh quest ketika semua selesai & sudah di-claim
+    function autoRefreshQuestsIfComplete() {
+        const allDoneAndClaimed = quests.every(q => q.completed === true && q.claimed === true);
+        if(allDoneAndClaimed && quests.length > 0) {
+            resetAllQuests();
+            if(currentModalType === 'quest') renderQuestModal();
+            saveGame();
+        }
+    }
+    
+    function resetAllQuests() {
+        // Set quest baru dengan target lebih soft (tetapi tetap menantang)
+        const newTargets = [35, 115, 340, 820, 1950];
+        const newRewards = [90, 250, 600, 1550, 3500];
+        for(let i=0; i<quests.length; i++) {
+            quests[i].current = 0;
+            quests[i].completed = false;
+            quests[i].claimed = false;
+            quests[i].target = newTargets[i];
+            quests[i].reward = newRewards[i];
+        }
+        totalClicks = 0;  // refresh progres klik agar quest baru fresh
+        saveGame();
+    }
+    
+    // Upgrade multiplier (toko)
+    function buyUpgrade() {
+        let upgradeCost = Math.floor(70 + (upgradeLevel * 110));
+        if(spendGold(upgradeCost)) {
+            upgradeLevel++;
+            clickMultiplier = 1.0 + (upgradeLevel * 0.5);
+            updateUI();
+            saveGame();
+            if(currentModalType === 'shop') renderShopModal();
+            return true;
+        }
+        return false;
+    }
+    
+    // RENDER SHOP (penggandaan)
+    function renderShopModal() {
+        let costNext = Math.floor(70 + (upgradeLevel * 110));
+        let nextBonus = (upgradeLevel + 1) * 0.5 + 1.0;
+        modalContentDiv.innerHTML = `
+            <div class="modal-header">
+                <span>🛒 toko</span>
+                <div class="close-modal">✖</div>
+            </div>
+            <div class="shop-item">
+                <div class="item-info">
+                    <h4>🌿 pengganda uang</h4>
+                    <p>level ${upgradeLevel} → ${clickMultiplier.toFixed(1)}x per sentuhan</p>
+                    <small>⬆️ upgrade berikutnya: ${nextBonus.toFixed(1)}x</small>
+                </div>
+                <button class="buy-btn" id="upgradeBtn">🍂 ${costNext} COIN</button>
+            </div>
+            <div style="margin-top:12px; text-align:center; font-size:0.8rem;">✨ setiap upgrade menambah 0.5x ✨</div>
+        `;
+        const closeBtn = modalContentDiv.querySelector(".close-modal");
+        closeBtn.addEventListener("click", closeModal);
+        const upgradeBtn = document.getElementById("upgradeBtn");
+        if(upgradeBtn) upgradeBtn.addEventListener("click", (e) => { buyUpgrade(); if(currentModalType === 'shop') renderShopModal(); });
+    }
+    
+    // QUEST MODAL
+    function renderQuestModal() {
+        let questsHtml = '';
+        for(let q of quests) {
+            let statusText = '';
+            let canClaim = false;
+            let percent = Math.min(100, Math.floor((q.current / q.target) * 100));
+            if(q.completed && !q.claimed) {
+                statusText = `<span style="color:#6f8f4a;">✓ selesai · klaim hadiah</span>`;
+                canClaim = true;
+            } else if(q.completed && q.claimed) {
+                statusText = `<span style="color:#aa9c80;">✔️ sudah diklaim</span>`;
+            } else {
+                statusText = `${q.current}/${q.target} (${percent}%)`;
+            }
+            questsHtml += `
+                <div class="quest-item">
+                    <div>
+                        <h4>🍃 ${q.name}</h4>
+                        <div class="quest-progress">${statusText}</div>
+                        <small>🎁 hadiah: ${q.reward} 🪙</small>
+                    </div>
+                    ${canClaim ? `<button class="claim-btn" data-id="${q.id}">klaim</button>` : 
+                                 (q.completed ? `<button disabled style="opacity:0.5;">selesai</button>` : `<button disabled style="opacity:0.4;">🔒</button>`)}
+                </div>
+            `;
+        }
+        modalContentDiv.innerHTML = `
+            <div class="modal-header">
+                <span>📜 perjalanan damai</span>
+                <div class="close-modal">✖</div>
+            </div>
+            <div style="margin-bottom: 12px; font-size:0.8rem;">✨ sentuh tombul emas untuk menyelesaikan quest. quest otomatis refresh saat semua selesai ✨</div>
+            ${questsHtml}
+            <div style="margin-top:16px; text-align:center;">
+                <button id="forceRefreshBtn" style="background:#cdb28b; border:none; border-radius:50px; padding:7px 18px;">🔄 mulai quest baru (manual)</button>
+            </div>
+        `;
+        const closeBtn = modalContentDiv.querySelector(".close-modal");
+        closeBtn.addEventListener("click", closeModal);
+        document.querySelectorAll(".claim-btn[data-id]").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                let qid = parseInt(btn.getAttribute("data-id"));
+                claimQuest(qid);
+            });
+        });
+        const refreshBtn = document.getElementById("forceRefreshBtn");
+        if(refreshBtn) {
+            refreshBtn.addEventListener("click", () => {
+                resetAllQuests();
+                renderQuestModal();
+                saveGame();
+            });
+        }
+    }
+    
+    // RENDER TENTANG (INFO) — tanpa kata settings, berisi deskripsi, creator, redeem code
+    function renderAboutModal() {
+        modalContentDiv.innerHTML = `
+            <div class="modal-header">
+                <span>📖 tentang kedamaian</span>
+                <div class="close-modal">✖</div>
+            </div>
+            <div class="settings-desc">
+                <h3 style="color:#b87c48;">🍂 SOCIETY 🍂</h3>
+                <p>Selamat datang di ruang santai — game penuh kehangatan. Sentuh bola emas untuk mengumpulkan koin, gunakan koin untuk meningkatkan pengganda di toko, selesaikan quest untuk hadiah spesial. Setiap sentuhan membawa harmoni.</p>
+                <p>✨ <strong>Creator:</strong> <span style="color:#b47c44;">@GameRemastered</span> ✨</p>
+                <p>🎐 Versi 1.0 (Elegant Tea House) — desain penuh ketenangan, auto refresh quest, optimasi tanpa lag.</p>
+                <hr style="margin: 12px 0; border-color:#eedbba;">
+                <p>🌸 <strong>Kode Redeem Spesial:</strong> SERENE10 , FLORAL , HARMONY , TEAHOUSE , PEACE</p>
+                <p style="font-size:0.75rem;">Masukkan kode di bawah dan dapatkan hadiah manis ✨</p>
+            </div>
+            <div class="redeem-area">
+                <input type="text" id="redeemCodeInput" placeholder="masukkan kode ...">
+                <button id="submitRedeemBtn" class="redeem-btn">tebus</button>
+            </div>
+            <div id="redeemMessage" style="font-size:0.8rem; margin:6px 0; text-align:center;"></div>
+            <div style="margin-top:15px; text-align:center;">
+                <button id="resetGameBtn" style="background:#e0c8a0; border:none; border-radius:50px; padding:8px 20px; color:#7a582e;">🌱 awal baru (reset data)</button>
+            </div>
+        `;
+        const closeBtn = modalContentDiv.querySelector(".close-modal");
+        closeBtn.addEventListener("click", closeModal);
+        const redeemBtn = document.getElementById("submitRedeemBtn");
+        const redeemInput = document.getElementById("redeemCodeInput");
+        const msgDiv = document.getElementById("redeemMessage");
+        redeemBtn.addEventListener("click", () => {
+            let code = redeemInput.value.trim().toUpperCase();
+            if(validCodes[code]) {
+                let resultMsg = validCodes[code]();
+                msgDiv.innerHTML = `<span style="color:#3c7a5e;">✅ ${resultMsg}</span>`;
+                redeemInput.value = '';
+                updateUI();
+                saveGame();
+                if(currentModalType === 'about') renderAboutModal();
+            } else {
+                msgDiv.innerHTML = `<span style="color:#b66b3a;">❌ kode tidak dikenali, coba: SERENE10, FLORAL, HARMONY, TEAHOUSE, PEACE</span>`;
+            }
+        });
+        const resetBtn = document.getElementById("resetGameBtn");
+        if(resetBtn) {
+            resetBtn.addEventListener("click", () => {
+                if(confirm("🌼 Yakin ingin memulai kembali? Semua kemajuan akan terhapus.")) {
+                    fullResetGame();
+                    if(currentModalType === 'about') renderAboutModal();
+                    updateUI();
+                    closeModal();
+                }
+            });
+        }
+    }
+    
+    function fullResetGame() {
+        gold = 0;
+        upgradeLevel = 0;
+        clickMultiplier = 1.0;
+        totalClicks = 0;
+        const defaultTargets = [30, 100, 300, 750, 1800];
+        const defaultRewards = [80, 220, 550, 1400, 3200];
+        for(let i=0; i<quests.length; i++) {
+            quests[i].current = 0;
+            quests[i].completed = false;
+            quests[i].claimed = false;
+            quests[i].target = defaultTargets[i];
+            quests[i].reward = defaultRewards[i];
+        }
+        saveGame();
+        updateUI();
+    }
+    
+    // Spam click optimized
+    function handleGoldClick() {
+        let gain = 1 * clickMultiplier;
+        addGold(gain);
+        updateQuestsProgress(1);
+    }
+    
+    clickBtn.addEventListener("click", (e) => {
+        handleGoldClick();
+        clickBtn.style.transform = "scale(0.93)";
+        setTimeout(() => { if(clickBtn) clickBtn.style.transform = ""; }, 70);
+    });
+    
+    // Modal handlers
+    function openModal(type) {
+        currentModalType = type;
+        if(type === 'shop') renderShopModal();
+        else if(type === 'quest') renderQuestModal();
+        else if(type === 'about') renderAboutModal();
+        modalOverlay.classList.add("active");
+    }
+    
+    function closeModal() {
+        modalOverlay.classList.remove("active");
+        currentModalType = null;
+    }
+    
+    document.getElementById("shopBtn").addEventListener("click", () => openModal('shop'));
+    document.getElementById("questBtn").addEventListener("click", () => openModal('quest'));
+    document.getElementById("infoBtn").addEventListener("click", () => openModal('about'));
+    modalOverlay.addEventListener("click", (e) => {
+        if(e.target === modalOverlay) closeModal();
+    });
+    
+    // localStorage
+    function saveGame() {
+        const saveData = {
+            gold: gold,
+            upgradeLevel: upgradeLevel,
+            clickMultiplier: clickMultiplier,
+            totalClicks: totalClicks,
+            quests: quests.map(q => ({ ...q }))
+        };
+        localStorage.setItem("GoldenSerenitySave", JSON.stringify(saveData));
+    }
+    
+    function loadGame() {
+        const raw = localStorage.getItem("GoldenSerenitySave");
+        if(!raw) return;
+        try {
+            const data = JSON.parse(raw);
+            gold = data.gold ?? 0;
+            upgradeLevel = data.upgradeLevel ?? 0;
+            clickMultiplier = data.clickMultiplier ?? 1.0;
+            totalClicks = data.totalClicks ?? 0;
+            if(data.quests && Array.isArray(data.quests)) {
+                for(let i=0; i<data.quests.length && i<quests.length; i++) {
+                    quests[i].current = data.quests[i].current ?? 0;
+                    quests[i].completed = data.quests[i].completed ?? false;
+                    quests[i].claimed = data.quests[i].claimed ?? false;
+                    if(data.quests[i].target) quests[i].target = data.quests[i].target;
+                    if(data.quests[i].reward) quests[i].reward = data.quests[i].reward;
+                }
+            }
+            updateUI();
+        } catch(e) {}
+    }
+    
+    // sinkronisasi multiplier
+    function syncMultiplier() {
+        let expected = 1.0 + (upgradeLevel * 0.5);
+        if(Math.abs(clickMultiplier - expected) > 0.01) clickMultiplier = expected;
+        updateUI();
+    }
+    
+    loadGame();
+    syncMultiplier();
+    for(let q of quests) if(q.claimed === undefined) q.claimed = false;
+    saveGame();
+</script>
+</body>
+</html>
